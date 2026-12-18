@@ -1,0 +1,71 @@
+@import url(//fonts.googleapis.com/css?family=Open+Sans:300,400,600,700);
+
+* {
+  box-sizing: border-box;
+  padding: 0px;
+  margin: 0px;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+body {
+  background-color: cornflowerblue;
+}
+
+header {
+  background-color: coral;
+  border-radius: 20px;
+  padding: 17px;
+  margin: 8px;
+}
+
+h1, h2 {
+  font-weight: bold;
+  cursor: pointer;
+  color: cornflowerblue;
+}
+
+h1:hover {
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: deslizarDireita 0.7s ease-out forwards;
+}
+
+@keyframes deslizarDireita {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+a {
+  text-decoration: none;
+  padding-right: 10px;
+  color: cornflowerblue;
+}
+
+.container {
+  background-color: coral;
+  border-radius: 18px;
+}
+
+.links {
+  border-left-style: inset;
+  padding: 8px;
+}
+
+.material-icons {
+  font-size: 42px;
+  color: cornflowerblue;
+}
+
+.text-icon {
+  color: cornflowerblue;
+  font-weight: bold;
+  font-size: large;
+}
+
+.container-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
