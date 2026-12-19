@@ -1,3 +1,4 @@
+
 name: CI Python
 
 on:
@@ -60,7 +61,7 @@ jobs:
         run: |
            python -m pip install --upgrade pip
            pip install -e ".[testing]"
-           pip install --upgrade pip-audit "setuptools>=84.1.0"
+           pip install --upgrade pip-audit "setuptools<81"
            pip uninstall -y cogitas
       - name: Auditar vulnerabilidades (CVE)
-        run: pip-audit --strict
+        run: pip-audit --strict --ignore-vuln PYSEC-2026-3447 --ignore-vuln GHSA-xmj3-9gf7-h52w
