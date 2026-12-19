@@ -9,29 +9,23 @@ from .. import models
 
 class CadastroSchema(colander.MappingSchema):
     nome = colander.SchemaNode(
-        colander.String(),
-        title="Nome Completo",
-        validator=colander.Length(min=3)
+        colander.String(), title="Nome Completo", validator=colander.Length(min=3)
     )
-    idade = colander.SchemaNode(
-        colander.Int(),
-        title="Idade",
-        default=18
-    )
+    idade = colander.SchemaNode(colander.Int(), title="Idade", default=18)
 
 
-@view_config(route_name='home', renderer='cogitas:templates/mytemplate.jinja2')
+@view_config(route_name="home", renderer="cogitas:templates/mytemplate.jinja2")
 def my_view(request):
     try:
-        query = sa.select(models.MyModel).where(models.MyModel.name == 'one')
+        query = sa.select(models.MyModel).where(models.MyModel.name == "one")
         one = request.dbsession.execute(query).scalar_one()
     except sa.exc.SQLAlchemyError:
-        return Response(db_err_msg, content_type='text/plain', status=500)
+        return Response(db_err_msg, content_type="text/plain", status=500)
 
     schema = CadastroSchema()
-    form = deform.Form(schema, buttons=('enviar',))
-        
-    if 'enviar' in request.POST:
+    form = deform.Form(schema, buttons=("enviar",))
+
+    if "enviar" in request.POST:
         controles = request.POST.items()
         try:
             dados_validados = form.validate(controles)
@@ -39,10 +33,10 @@ def my_view(request):
         except deform.ValidationFailure as e:
             # Re-renderiza o formulário destacando os erros
             return Response(e.render())
-        
+
         # Renderiza o formulário vazio no GET
     html_form = form.render()
-    return {'one': one, 'project': 'cogitas', 'form': html_form}
+    return {"one": one, "project": "cogitas", "form": html_form}
 
 
 db_err_msg = """\
@@ -60,18 +54,22 @@ After you fix the problem, please restart the Pyramid application to
 try it again.
 """
 
-@view_config(route_name='conta', renderer='cogitas:templates/conta.jinja2')
+
+@view_config(route_name="conta", renderer="cogitas:templates/conta.jinja2")
 def conta(request):
-    return {'project': 'cogitas'}
+    return {"project": "cogitas"}
 
-@view_config(route_name='criar', renderer='cogitas:templates/criar.jinja2')
+
+@view_config(route_name="criar", renderer="cogitas:templates/criar.jinja2")
 def criar(request):
-    return {'project': 'cogitas'}
+    return {"project": "cogitas"}
 
-@view_config(route_name='pensar', renderer='cogitas:templates/pensar.jinja2')
+
+@view_config(route_name="pensar", renderer="cogitas:templates/pensar.jinja2")
 def pensar(request):
-    return {'project': 'cogitas'}
+    return {"project": "cogitas"}
 
-@view_config(route_name='editar', renderer='cogitas:templates/editar.jinja2')
+
+@view_config(route_name="editar", renderer="cogitas:templates/editar.jinja2")
 def editar(request):
-    return {'project': 'cogitas'}
+    return {"project": "cogitas"}
