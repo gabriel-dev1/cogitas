@@ -38,7 +38,7 @@ downgrade: ## Desfaz a última migração aplicada
 	$(ALEMBIC) -c $(DEV_INI) downgrade -1
 
 init-db: migrate ## Popula dados iniciais (se houver script initialize_db)
-	$(BIN)/initialize_db $(DEV_INI)
+	$(BIN)/initialize_cogitas_db $(DEV_INI)
 
 # --- Execução & Inspeção ---
 
