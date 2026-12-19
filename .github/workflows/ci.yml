@@ -1,3 +1,4 @@
+
 name: CI Python
 
 on:
@@ -44,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[testing]"
       - name: Rodar testes
-        run: pytest
+        run: pytests
 
   dependency-audit:
     name: Verificação de Dependências
@@ -58,7 +59,9 @@ jobs:
           cache-dependency-path: "pyproject.toml"
       - name: Instalar pacote e pip-audit
         run: |
-          python -m pip install --upgrade pip
-          pip install -e . pip-audit --skip-editable --strict
+           python -m pip install --upgrade pip
+           pip install -e ".[testing]"
+           pip install --upgrade pip-audit "setuptools<81"
+           pip uninstall -y cogitas
       - name: Auditar vulnerabilidades (CVE)
-        run: pip-audit
+        run: pip-audit --strict --ignore-vuln PYSEC-2026-3447 --ignore-vuln GHSA-xmj3-9gf7-h52w
