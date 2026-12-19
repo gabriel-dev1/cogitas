@@ -45,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[testing]"
       - name: Rodar testes
-        run: pytests
+        run: pytest
 
   dependency-audit:
     name: Verificação de Dependências
