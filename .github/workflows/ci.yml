@@ -59,6 +59,6 @@ jobs:
       - name: Instalar pacote e pip-audit
         run: |
           python -m pip install --upgrade pip
-          pip install -e . pip-audit --skip-editable --strict
+          pip install -e . pip-audit 
       - name: Auditar vulnerabilidades (CVE)
-        run: pip-audit
+        run: pip-audit --skip-editable --strict
