@@ -18,7 +18,6 @@ classifiers = [
 ]
 requires-python = ">=3.8"
 dependencies = [
-    "cogitas",
     "deform",
     "plaster_pastedeploy",
     "pyramid",
