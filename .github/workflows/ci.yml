@@ -58,6 +58,6 @@ jobs:
           cache-dependency-path: "pyproject.toml"
       - name: Instalar pacote e pip-audit
         run: |
-          python -m pip install --upgrade pip pip-audit
+          python -m pip install --upgrade pip pip-audit setuptools>=84.1.0
       - name: Auditar vulnerabilidades (CVE)
         run: pip-audit . --strict
